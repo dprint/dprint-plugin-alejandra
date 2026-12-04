@@ -69,7 +69,7 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
       return Ok(None);
     }
 
-    let text = String::from_utf8_lossy(&request.file_bytes);
+    let text = String::from_utf8(request.file_bytes)?;
     let maybe_text = super::format_text(request.file_path, &text, request.config).map_err(CoreFormatError::new)?;
     Ok(maybe_text.map(|t| t.into_bytes()))
   }
