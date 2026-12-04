@@ -14,6 +14,7 @@ use dprint_core::plugins::PluginResolveConfigurationResult;
 use dprint_core::plugins::SyncFormatRequest;
 use dprint_core::plugins::SyncHostFormatRequest;
 use dprint_core::plugins::SyncPluginHandler;
+use dprint_core::plugins::decode_file_bytes;
 
 struct AlejandraPluginHandler;
 
@@ -51,7 +52,8 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
         version
       ),
       update_url: Some("https://plugins.dprint.dev/dprint/dprint-plugin-alejandra/latest.json".to_string()),
-      supports_range_formatting: Some(false),
+      supports_range_formatting: false,
+      skip_stable_format: false,
     }
   }
 
@@ -69,9 +71,9 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
       return Ok(None);
     }
 
-    let text = String::from_utf8(request.file_bytes)?;
+    let (text, encoding) = decode_file_bytes(request.file_bytes)?;
     let maybe_text = super::format_text(request.file_path, &text, request.config).map_err(CoreFormatError::new)?;
-    Ok(maybe_text.map(|t| t.into_bytes()))
+    Ok(maybe_text.map(|t| encoding.encode(t)))
   }
 }
 
