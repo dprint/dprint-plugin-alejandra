@@ -6,6 +6,7 @@ use dprint_core::configuration::GlobalConfiguration;
 use dprint_core::generate_plugin_code;
 use dprint_core::plugins::CheckConfigUpdatesMessage;
 use dprint_core::plugins::ConfigChange;
+use dprint_core::plugins::FileEncoding;
 use dprint_core::plugins::FileMatchingInfo;
 use dprint_core::plugins::FormatError as CoreFormatError;
 use dprint_core::plugins::FormatResult;
@@ -73,6 +74,10 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
 
     let (text, encoding) = decode_file_bytes(request.file_bytes)?;
     let maybe_text = super::format_text(request.file_path, &text, request.config).map_err(CoreFormatError::new)?;
+    if encoding == FileEncoding::Utf8Bom {
+      // the file changes even when the text is already formatted, since the mark is removed
+      return Ok(Some(FileEncoding::Utf8.encode(maybe_text.unwrap_or(text))));
+    }
     Ok(maybe_text.map(|t| encoding.encode(t)))
   }
 }
