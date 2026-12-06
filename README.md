@@ -45,7 +45,7 @@ Alejandra only indents with two spaces, four spaces or tabs, so `indentWidth` ca
 
 The plugin doesn't read `alejandra.toml` files, so move that configuration into dprint.json. Range formatting isn't supported.
 
-For an overview of the config, see https://github.com/dprint/dprint-plugin-alejandra/blob/main/deployment/schema.json
+For an overview of the config, see https://dprint.dev/plugins/alejandra/config/
 
 ## JS Formatting API
 
