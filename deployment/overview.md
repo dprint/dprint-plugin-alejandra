@@ -2,7 +2,7 @@ Wrapper plugin that formats Nix code via [Alejandra](https://github.com/kamadoru
 
 Formats .nix files. It matches the same files as the [Nix plugin](/plugins/nix), so use one or the other.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
