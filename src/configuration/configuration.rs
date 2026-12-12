@@ -9,4 +9,7 @@ pub struct Configuration {
   pub indent_width: u8,
   pub new_line_kind: NewLineKind,
   pub space_around_brackets: bool,
+  pub let_on_new_line: bool,
+  pub preserve_one_line_attr_sets: bool,
+  pub if_then_on_one_line: bool,
 }

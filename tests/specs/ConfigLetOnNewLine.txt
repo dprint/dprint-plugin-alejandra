@@ -1,0 +1,17 @@
+~~ letOnNewLine: true ~~
+== should put a multi-line let on its own line ==
+{
+  package = let
+    version = "1.0";
+    name = "hello";
+  in "${name}-${version}";
+}
+
+[expect]
+{
+  package =
+    let
+      version = "1.0";
+      name = "hello";
+    in "${name}-${version}";
+}

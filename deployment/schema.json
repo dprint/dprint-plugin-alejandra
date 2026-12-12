@@ -89,6 +89,45 @@
           "}"
         ]
       }
+    },
+    "letOnNewLine": {
+      "description": "Whether a `let ... in` on many lines starts on a line of its own, indented one level more than the expression it belongs to, instead of hanging at the end of the previous line (`a = let`). At the top of a file and in the body of a top-level function, `let` stays at the start of the line. Experimental in Alejandra.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  package = let",
+          "    version = \"1.0\";",
+          "    name = \"hello\";",
+          "  in \"${name}-${version}\";",
+          "}"
+        ]
+      }
+    },
+    "preserveOneLineAttrSets": {
+      "description": "Whether attribute sets written on one line stay on one line. Experimental in Alejandra.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  services.nginx = { enable = true; user = \"nginx\"; };",
+          "}"
+        ]
+      }
+    },
+    "ifThenOnOneLine": {
+      "description": "Whether `then` ends the line of `if`, with each branch on its own lines, indented, and `else` at the level of `if`. Experimental in Alejandra.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  platforms = if stdenv.isDarwin then lib.platforms.darwin else lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.openbsd;",
+          "}"
+        ]
+      }
     }
   }
 }

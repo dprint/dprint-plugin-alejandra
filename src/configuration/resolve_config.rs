@@ -56,6 +56,9 @@ pub fn resolve_config(
       &mut diagnostics,
     ),
     space_around_brackets: get_value(&mut config, "spaceAroundBrackets", false, &mut diagnostics),
+    let_on_new_line: get_value(&mut config, "letOnNewLine", false, &mut diagnostics),
+    preserve_one_line_attr_sets: get_value(&mut config, "preserveOneLineAttrSets", false, &mut diagnostics),
+    if_then_on_one_line: get_value(&mut config, "ifThenOnOneLine", false, &mut diagnostics),
   };
 
   if !is_supported_indent_width(resolved_config.indent_width) {
