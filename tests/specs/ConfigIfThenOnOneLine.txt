@@ -1,0 +1,14 @@
+~~ ifThenOnOneLine: true ~~
+== should end the if line with then ==
+{
+  platforms = if stdenv.isDarwin then lib.platforms.darwin else lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.openbsd ++ lib.platforms.netbsd;
+}
+
+[expect]
+{
+  platforms =
+    if stdenv.isDarwin then
+      lib.platforms.darwin
+    else
+      lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.openbsd ++ lib.platforms.netbsd;
+}

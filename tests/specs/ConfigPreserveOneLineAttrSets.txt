@@ -1,0 +1,16 @@
+~~ preserveOneLineAttrSets: true ~~
+== should keep attribute sets written on one line on one line ==
+{
+  services.nginx = { enable = true; user = "nginx"; };
+  b = {
+    c = 1;
+  };
+}
+
+[expect]
+{
+  services.nginx = {enable = true; user = "nginx";};
+  b = {
+    c = 1;
+  };
+}

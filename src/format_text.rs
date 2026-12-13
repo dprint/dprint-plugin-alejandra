@@ -51,5 +51,8 @@ fn build_config(config: &Configuration) -> Config {
       Indentation::TwoSpaces
     },
     space_around_brackets: config.space_around_brackets,
+    let_on_new_line: config.let_on_new_line,
+    preserve_one_line_attr_sets: config.preserve_one_line_attr_sets,
+    if_then_on_one_line: config.if_then_on_one_line,
   }
 }
