@@ -34,14 +34,17 @@ To add configuration, specify an `"alejandra"` key in your dprint.json:
 
 The options and their defaults match [Alejandra's](https://github.com/kamadorueda/alejandra/blob/main/alejandra.toml), with dprint's names for the common ones:
 
-| dprint                | Alejandra                                    | Default |
-| --------------------- | -------------------------------------------- | ------- |
-| `useTabs`             | `indentation` (`true` is `"Tabs"`)           | `false` |
-| `indentWidth`         | `indentation` (`"TwoSpaces"`/`"FourSpaces"`) | `2`     |
-| `newLineKind`         | none                                         | `"lf"`  |
-| `spaceAroundBrackets` | `space_around_brackets`                      | `false` |
+| dprint                    | Alejandra                                    | Default |
+| ------------------------- | -------------------------------------------- | ------- |
+| `useTabs`                 | `indentation` (`true` is `"Tabs"`)           | `false` |
+| `indentWidth`             | `indentation` (`"TwoSpaces"`/`"FourSpaces"`) | `2`     |
+| `newLineKind`             | none                                         | `"lf"`  |
+| `spaceAroundBrackets`     | `space_around_brackets`                      | `false` |
+| `letOnNewLine`            | `let_on_new_line`                            | `false` |
+| `preserveOneLineAttrSets` | `preserve_one_line_attr_sets`                | `false` |
+| `ifThenOnOneLine`         | `if_then_on_one_line`                        | `false` |
 
-Alejandra only indents with two spaces, four spaces or tabs, so `indentWidth` can only be `2` or `4`. Since the defaults are Alejandra's, the global `useTabs`, `indentWidth` and `newLineKind` in your dprint.json are used when they're set (a global `indentWidth` other than `2` or `4` is ignored) and Alejandra's defaults otherwise. Alejandra marks `indentation` and `space_around_brackets` as experimental.
+Alejandra only indents with two spaces, four spaces or tabs, so `indentWidth` can only be `2` or `4`. Since the defaults are Alejandra's, the global `useTabs`, `indentWidth` and `newLineKind` in your dprint.json are used when they're set (a global `indentWidth` other than `2` or `4` is ignored) and Alejandra's defaults otherwise. Alejandra marks `indentation`, `space_around_brackets`, `let_on_new_line`, `preserve_one_line_attr_sets` and `if_then_on_one_line` as experimental.
 
 The plugin doesn't read `alejandra.toml` files, so move that configuration into dprint.json. Range formatting isn't supported.
 
