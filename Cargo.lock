@@ -144,7 +144,7 @@ dependencies = [
 
 [[package]]
 name = "dprint-plugin-alejandra"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "alejandra",
  "dprint-core",
