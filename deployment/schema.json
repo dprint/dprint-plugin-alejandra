@@ -78,7 +78,7 @@
       }]
     },
     "spaceAroundBrackets": {
-      "description": "Whether to put spaces inside the brackets of single-line lists and attribute sets (ex. `{ a = 1; }` and `[ 1 2 ]`). Experimental in Alejandra.",
+      "description": "Whether to put spaces inside the brackets of single-line lists and attribute sets (ex. `{ a = 1; }` and `[ 1 2 ]`).",
       "default": false,
       "type": "boolean",
       "x-example": {
@@ -91,7 +91,7 @@
       }
     },
     "letOnNewLine": {
-      "description": "Whether a `let ... in` on many lines starts on a line of its own, indented one level more than the expression it belongs to, instead of hanging at the end of the previous line (`a = let`). At the top of a file and in the body of a top-level function, `let` stays at the start of the line. Experimental in Alejandra.",
+      "description": "Whether a `let ... in` on many lines starts on a line of its own, indented one level more than the expression it belongs to, instead of hanging at the end of the previous line (`a = let`). At the top of a file and in the body of a top-level function, `let` stays at the start of the line.",
       "default": false,
       "type": "boolean",
       "x-example": {
@@ -106,7 +106,7 @@
       }
     },
     "preserveOneLineAttrSets": {
-      "description": "Whether attribute sets written on one line stay on one line. Experimental in Alejandra.",
+      "description": "Whether attribute sets written on one line stay on one line.",
       "default": false,
       "type": "boolean",
       "x-example": {
@@ -118,7 +118,7 @@
       }
     },
     "ifThenOnOneLine": {
-      "description": "Whether `then` ends the line of `if`, with each branch on its own lines, indented, and `else` at the level of `if`. Experimental in Alejandra.",
+      "description": "Whether `then` ends the line of `if`, with each branch on its own lines, indented, and `else` at the level of `if`.",
       "default": false,
       "type": "boolean",
       "x-example": {
