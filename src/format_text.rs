@@ -42,17 +42,18 @@ pub fn format_text(file_path: &Path, input_text: &str, config: &Configuration) -
 }
 
 fn build_config(config: &Configuration) -> Config {
-  Config {
-    indentation: if config.use_tabs {
-      Indentation::Tabs
-    } else if config.indent_width == 4 {
-      Indentation::FourSpaces
-    } else {
-      Indentation::TwoSpaces
-    },
-    space_around_brackets: config.space_around_brackets,
-    let_on_new_line: config.let_on_new_line,
-    preserve_one_line_attr_sets: config.preserve_one_line_attr_sets,
-    if_then_on_one_line: config.if_then_on_one_line,
-  }
+  // `Config` is non-exhaustive, so it can't be created with a struct expression
+  let mut result = Config::default();
+  result.indentation = if config.use_tabs {
+    Indentation::Tabs
+  } else if config.indent_width == 4 {
+    Indentation::FourSpaces
+  } else {
+    Indentation::TwoSpaces
+  };
+  result.space_around_brackets = config.space_around_brackets;
+  result.let_on_new_line = config.let_on_new_line;
+  result.preserve_one_line_attr_sets = config.preserve_one_line_attr_sets;
+  result.if_then_on_one_line = config.if_then_on_one_line;
+  result
 }

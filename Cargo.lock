@@ -13,8 +13,8 @@ dependencies = [
 
 [[package]]
 name = "alejandra"
-version = "5.0.0"
-source = "git+https://github.com/kamadorueda/alejandra?tag=5.0.0#cae20644a3d4459c0d1124279f87a163e66d03a2"
+version = "6.0.1"
+source = "git+https://github.com/kamadorueda/alejandra?tag=6.0.1#805a13453253d74022a2ae9ad73780c1d806f318"
 dependencies = [
  "mimalloc",
  "rnix",
