@@ -1,0 +1,20 @@
+~~ indentArguments: true ~~
+== should indent multiline function arguments one level more ==
+{
+  foo =
+    someFunction
+    arg1
+    arg2
+    arg3;
+  short = f a b;
+}
+
+[expect]
+{
+  foo =
+    someFunction
+      arg1
+      arg2
+      arg3;
+  short = f a b;
+}

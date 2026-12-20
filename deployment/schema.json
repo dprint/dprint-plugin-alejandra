@@ -128,6 +128,74 @@
           "}"
         ]
       }
+    },
+    "strict": {
+      "description": "Whether to ignore input line breaks that only hint the layout: lists and single-item attribute sets without comments are written on one line, and line breaks after `=` are not kept. Empty lines and comments are kept.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  list = [",
+          "    \"a\"",
+          "    \"b\"",
+          "  ];",
+          "  value =",
+          "    42;",
+          "  single = {",
+          "    a = 1;",
+          "  };",
+          "}"
+        ]
+      }
+    },
+    "concatWithoutIndent": {
+      "description": "Whether a `//` or `++` whose first operand is a multi-line attribute set, list, or string starts on the line of `=`, with the operators at the level of the key, instead of indenting one level more.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  attrs = {",
+          "    a = 1;",
+          "    b = 2;",
+          "  } // {",
+          "    c = 3;",
+          "    d = 4;",
+          "  };",
+          "}"
+        ]
+      }
+    },
+    "indentArguments": {
+      "description": "Whether the arguments of a function application on many lines are indented one level more than the function.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  result = someFunction",
+          "    arg1",
+          "    arg2",
+          "    arg3;",
+          "}"
+        ]
+      }
+    },
+    "semicolonOnNewLine": {
+      "description": "Whether the `;` of a multi-line value that starts on its own line below `=` goes on a line of its own at the level of the key.",
+      "default": false,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "{",
+          "  result =",
+          "    someFunction",
+          "    arg1",
+          "    arg2;",
+          "}"
+        ]
+      }
     }
   }
 }

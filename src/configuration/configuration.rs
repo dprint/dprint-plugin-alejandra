@@ -12,4 +12,8 @@ pub struct Configuration {
   pub let_on_new_line: bool,
   pub preserve_one_line_attr_sets: bool,
   pub if_then_on_one_line: bool,
+  pub strict: bool,
+  pub concat_without_indent: bool,
+  pub indent_arguments: bool,
+  pub semicolon_on_new_line: bool,
 }

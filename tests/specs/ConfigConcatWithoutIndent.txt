@@ -1,0 +1,32 @@
+~~ concatWithoutIndent: true ~~
+== should start multiline concat on the line of equals ==
+{
+  attrs = {
+    a = 1;
+    b = 2;
+  } // {
+    c = 3;
+    d = 4;
+  };
+  list = [
+    "foo"
+    "bar"
+  ] ++ baz;
+}
+
+[expect]
+{
+  attrs = {
+    a = 1;
+    b = 2;
+  }
+  // {
+    c = 3;
+    d = 4;
+  };
+  list = [
+    "foo"
+    "bar"
+  ]
+  ++ baz;
+}

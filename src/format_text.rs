@@ -55,5 +55,9 @@ fn build_config(config: &Configuration) -> Config {
   result.let_on_new_line = config.let_on_new_line;
   result.preserve_one_line_attr_sets = config.preserve_one_line_attr_sets;
   result.if_then_on_one_line = config.if_then_on_one_line;
+  result.strict = config.strict;
+  result.concat_without_indent = config.concat_without_indent;
+  result.indent_arguments = config.indent_arguments;
+  result.semicolon_on_new_line = config.semicolon_on_new_line;
   result
 }
