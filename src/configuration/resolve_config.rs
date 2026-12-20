@@ -59,6 +59,10 @@ pub fn resolve_config(
     let_on_new_line: get_value(&mut config, "letOnNewLine", false, &mut diagnostics),
     preserve_one_line_attr_sets: get_value(&mut config, "preserveOneLineAttrSets", false, &mut diagnostics),
     if_then_on_one_line: get_value(&mut config, "ifThenOnOneLine", false, &mut diagnostics),
+    strict: get_value(&mut config, "strict", false, &mut diagnostics),
+    concat_without_indent: get_value(&mut config, "concatWithoutIndent", false, &mut diagnostics),
+    indent_arguments: get_value(&mut config, "indentArguments", false, &mut diagnostics),
+    semicolon_on_new_line: get_value(&mut config, "semicolonOnNewLine", false, &mut diagnostics),
   };
 
   if !is_supported_indent_width(resolved_config.indent_width) {

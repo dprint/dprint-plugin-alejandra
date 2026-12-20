@@ -1,0 +1,31 @@
+~~ strict: true ~~
+== should ignore layout-hint line breaks ==
+{
+  list = [
+    "a"
+    "b"
+  ];
+  value =
+    42;
+  url =
+    "https://example.com/some/very/long/path/that/exceeds/eighty/characters/in/total";
+  commented = [
+    "a" # first
+    "b"
+  ];
+  grouped = {
+    inherit a;
+  };
+}
+
+[expect]
+{
+  list = ["a" "b"];
+  value = 42;
+  url = "https://example.com/some/very/long/path/that/exceeds/eighty/characters/in/total";
+  commented = [
+    "a" # first
+    "b"
+  ];
+  grouped = {inherit a;};
+}
